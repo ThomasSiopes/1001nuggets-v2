@@ -9,7 +9,7 @@ import { Container, Card, Row, Col } from "react-bootstrap";
 import { QUERY_EVERYWHERE_REALID } from "../utils/queries";
 import shuffle from "../utils/shuffle";
 
-const AdComponent = React.lazy(() => import("../components/AdComponent"));
+// const AdComponent = React.lazy(() => import("../components/AdComponent"));
 const QuoteCard = React.lazy(() => import("../components/QuoteCard"));
 
 function Everywhere () {
@@ -72,7 +72,7 @@ function Everywhere () {
                                             <QuoteCard quotes={everywhere.quotes} quoteIndex={index} indexOrder={newIndexOrder}/>
                                         </Col>
                                     ))}
-                                    <Col xs={12} className="mb-3"><AdComponent/></Col>
+                                    {/* <Col xs={12} className="mb-3"><AdComponent/></Col> */}
                                     {list3a && list3a.map((index) => (
                                         <Col xs={12} className="mb-3 d-xs-block d-lg-none" key={"false" + everywhere.quotes[index].quoteText}>
                                             <QuoteCard quotes={everywhere.quotes} quoteIndex={index} indexOrder={newIndexOrder}/>
@@ -105,13 +105,13 @@ function Everywhere () {
                                             <QuoteCard quotes={everywhere.quotes} quoteIndex={index} indexOrder={newIndexOrder}/>
                                         </Col>
                                     ))}
-                                    <Col xs={12} className="mb-3"><AdComponent/></Col>
+                                    {/* <Col xs={12} className="mb-3"><AdComponent/></Col> */}
                                     {list2 && list2.map((index) => (
                                         <Col xs={12} className="mb-3" key={everywhere.quotes[index].quoteText}>
                                             <QuoteCard quotes={everywhere.quotes} quoteIndex={index} indexOrder={newIndexOrder}/>
                                         </Col>
                                     ))}
-                                    <Col xs={12} className="mb-3"><AdComponent/></Col>
+                                    {/* <Col xs={12} className="mb-3"><AdComponent/></Col> */}
                                 </Row>
                             </Col>
                         </Row>
