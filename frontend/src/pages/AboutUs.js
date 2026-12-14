@@ -24,6 +24,7 @@ function AboutUs () {
                             
                             <h1 id="privacy-policy">Privacy Policy</h1>
                             <p>1001 Nuggets is owned and operated by Graffitian Publishing LLC. We at Graffitian Publishing respect your privacy; for that reason, we do not collect <i>any</i> information from you, and do not require an account or any personal data to access any of our resources.</p>
+                            <p>Our pages use data-caching techniques to improve performance and user experience.</p>
                         </Container>
                     </Card.Body>
                 </Card>
