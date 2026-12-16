@@ -58,3 +58,14 @@ export function topTopics(quotes, { exclude, limit = 12, includeRelated = false 
 export function truncate(text = "", max) {
   return text.length > max ? `${text.slice(0, max - 1).trimEnd()}…` : text;
 }
+
+// URL parameters such as /search/hello%20world or /glossary/Author%20Catalogue.
+// Decodes them if they still contain %-escapes; leaves them alone otherwise.
+export function decodeParam(value = "") {
+  if (!/%[0-9A-Fa-f]{2}/.test(value)) return value;
+  try {
+    return decodeURIComponent(value);
+  } catch {
+    return value;
+  }
+}

@@ -173,6 +173,7 @@ const typeDefs = gql`
 
         authorIndex: [IndexEntry]
         topicIndex: [IndexEntry]
+        quoteCatIndex: [IndexEntry]
     }
 `;
 

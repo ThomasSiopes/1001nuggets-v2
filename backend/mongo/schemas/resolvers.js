@@ -17,6 +17,7 @@ const resolvers = {
     Query: {
         authorIndex: async () => Author.aggregate(indexPipeline("lastName")),
         topicIndex: async () => Topic.aggregate(indexPipeline("sortedName")),
+        quoteCatIndex: async () => QuoteCat.aggregate(indexPipeline("sortedName")),
         
         // authors
         authors: async() => {

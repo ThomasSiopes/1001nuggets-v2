@@ -4,6 +4,8 @@ import {
   QUERY_QUOTE_REALID, QUERY_AUTHOR_REALID, QUERY_TOPIC_REALID,
   QUERY_AUTHOR_INDEX, QUERY_TOPIC_INDEX,
   QUERY_QOTD, QUERY_COLLECTION_ALL, QUERY_COLLECTION_REALID,
+  QUERY_QUOTE_RESULT, QUERY_AUTHORCAT_ALL, QUERY_AUTHORCAT_REALID,
+  QUERY_QUOTECAT_INDEX, QUERY_QUOTECAT_REALID, QUERY_GLOSSARY_ALL, QUERY_GLOSSARY_TYPING,
 } from "./queries";
 
 // Authors with fewer quotes than this are hidden from /authors, left out of the
@@ -108,4 +110,86 @@ export async function getTopicCounts() {
 
   const data = await graphql(QUERY_TOPIC_INDEX);
   return Object.fromEntries((data?.topicIndex ?? []).map((t) => [t.realID, t.quoteCount]));
+}
+
+// Search results for a term. Cached per term for an hour.
+export const MIN_SEARCH_LENGTH = 4;
+
+export async function searchQuotes(term) {
+  "use cache";
+  cacheLife("hours");
+  cacheTag("quotes");
+
+  if (!term || term.length < MIN_SEARCH_LENGTH) return [];
+  const data = await graphql(QUERY_QUOTE_RESULT, { input: term });
+  return data?.quoteResult ?? [];
+}
+
+const byName = (a, b) => (a.sortedName || a.sortName || a.name).localeCompare(b.sortedName || b.sortName || b.name);
+
+export async function getAuthorCatalogues() {
+  "use cache";
+  cacheLife("days");
+  cacheTag("authorCats");
+
+  const data = await graphql(QUERY_AUTHORCAT_ALL);
+  return (data?.authorCats ?? []).filter((c) => c.realID).sort(byName);
+}
+
+export async function getAuthorCatalogue(authorCatRealId) {
+  "use cache";
+  cacheLife("days");
+  cacheTag("authorCats", `authorCat:${authorCatRealId}`);
+
+  if (!authorCatRealId || authorCatRealId === PLACEHOLDER_ID) return null;
+  const data = await graphql(QUERY_AUTHORCAT_REALID, { authorCatRealId });
+  return data?.authorCatR ?? null;
+}
+
+// Quote counts for every author, keyed by realID (from the cached author index).
+export async function getAuthorCounts() {
+  "use cache";
+  cacheLife("days");
+  cacheTag("authors");
+
+  const data = await graphql(QUERY_AUTHOR_INDEX);
+  return Object.fromEntries((data?.authorIndex ?? []).map((a) => [a.realID, a.quoteCount]));
+}
+
+export async function getQuoteCatalogues() {
+  "use cache";
+  cacheLife("days");
+  cacheTag("quoteCats");
+
+  const data = await graphql(QUERY_QUOTECAT_INDEX);
+  return (data?.quoteCatIndex ?? []).filter((c) => c.realID && c.quoteCount > 0);
+}
+
+export async function getQuoteCatalogue(quoteCatRealId) {
+  "use cache";
+  cacheLife("days");
+  cacheTag("quoteCats", `quoteCat:${quoteCatRealId}`);
+
+  if (!quoteCatRealId || quoteCatRealId === PLACEHOLDER_ID) return null;
+  const data = await graphql(QUERY_QUOTECAT_REALID, { quoteCatRealId });
+  return data?.quoteCatR ?? null;
+}
+
+export async function getGlossarySections() {
+  "use cache";
+  cacheLife("days");
+  cacheTag("glossary");
+
+  const data = await graphql(QUERY_GLOSSARY_ALL);
+  return (data?.glossaryAll ?? []).filter((g) => g.typing).sort(byName);
+}
+
+export async function getGlossarySection(typing) {
+  "use cache";
+  cacheLife("days");
+  cacheTag("glossary", `glossary:${typing}`);
+
+  if (!typing || typing === PLACEHOLDER_ID) return null;
+  const data = await graphql(QUERY_GLOSSARY_TYPING, { typing });
+  return data?.glossaryType ?? null;
 }

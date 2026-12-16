@@ -2,10 +2,10 @@
 // The old page ran 26 browser queries (one per letter); this is one cached
 // server-side list, so every link is in the HTML.
 import { Suspense } from "react";
-import Link from "next/link";
 import { connection } from "next/server";
 
 import { getCollections } from "@/lib/data";
+import NameList from "@/components/NameList";
 
 export const metadata = {
   title: "Collections",
@@ -27,20 +27,6 @@ export default function CollectionsPage() {
 async function CollectionList() {
   await connection(); // fetch on request (cached for a day), not at build time
   const collections = await getCollections();
-
-  return (
-    <div className="card">
-      <div className="card-body text-center">
-        {collections.map((c) => (
-          <div key={c.realID}>
-            <p>
-              <strong><Link href={`/collection/${c.realID}`} className="link-theme">{c.name}</Link></strong>{" "}
-              <small className="text-muted">({c.topics?.length ?? 0} topics)</small>
-            </p>
-            <hr />
-          </div>
-        ))}
-      </div>
-    </div>
-  );
+  const items = collections.map((c) => ({ ...c, count: c.topics?.length ?? 0 }));
+  return <NameList items={items} hrefPrefix="/collection" countLabel="topics" />;
 }
