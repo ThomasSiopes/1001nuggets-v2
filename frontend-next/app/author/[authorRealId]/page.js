@@ -43,7 +43,7 @@ export async function generateMetadata(props) {
 
   const { author, page, totalPages, pageItems, path, count } = data;
   const pageSuffix = page > 1 ? ` (page ${page} of ${totalPages})` : "";
-  const title = `${author.name} | 1001 Nuggets`;
+  const title = `${author.name}`;
   const intro = author.biography
     ? truncate(author.biography, 110)
     : pageItems[0] ? `"${truncate(pageItems[0].quoteText, 100)}"` : "";
