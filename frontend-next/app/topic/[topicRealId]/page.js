@@ -53,6 +53,8 @@ export async function generateMetadata(props) {
     title,
     description,
     alternates: { canonical: url },
+    // An empty topic has nothing to index (it's also left out of the sitemap).
+    ...(count === 0 && { robots: { index: false, follow: true } }),
     openGraph: { title, description, url },
     twitter: { title, description },
   };

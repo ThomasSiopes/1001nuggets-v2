@@ -1,7 +1,22 @@
 const { Author, Topic, Quote, Collection, QOTD, AuthorCat, People, QuoteCat, Everywhere, Glossary } = require("../models");
 
+// For the A-Z index pages: name, id and quote count only. Counting the array
+// in MongoDB avoids loading every quote of every author/topic (.populate).
+const indexPipeline = (sortField) => [
+    { $project: {
+        _id: 0,
+        name: 1,
+        realID: 1,
+        sortName: { $ifNull: [`$${sortField}`, "$name"] },
+        quoteCount: { $size: { $ifNull: ["$quotes", []] } },
+    } },
+    { $sort: { sortName: 1, name: 1 } },
+];
+
 const resolvers = {
     Query: {
+        authorIndex: async () => Author.aggregate(indexPipeline("lastName")),
+        topicIndex: async () => Topic.aggregate(indexPipeline("sortedName")),
         
         // authors
         authors: async() => {

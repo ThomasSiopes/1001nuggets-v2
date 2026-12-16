@@ -49,3 +49,12 @@ export const QUERY_TOPIC_REALID = `
     }
   }
 `;
+
+// A–Z index pages: names and counts only (see authorIndex/topicIndex in the backend).
+export const QUERY_AUTHOR_INDEX = `
+  query { authorIndex { name realID sortName quoteCount } }
+`;
+
+export const QUERY_TOPIC_INDEX = `
+  query { topicIndex { name realID sortName quoteCount } }
+`;

@@ -5,7 +5,7 @@ import { Suspense } from "react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 
-import { getAuthor, PLACEHOLDER_ID } from "@/lib/data";
+import { getAuthor, PLACEHOLDER_ID, MIN_AUTHOR_QUOTES } from "@/lib/data";
 import { SITE_URL } from "@/lib/site";
 import { seededShuffle, paginate, parsePage, topTopics, truncate } from "@/lib/paging";
 import QuoteBrowser from "@/components/QuoteBrowser";
@@ -54,6 +54,8 @@ export async function generateMetadata(props) {
     title,
     description,
     alternates: { canonical: url },
+    // One-quote authors stay reachable but out of search results (see MIN_AUTHOR_QUOTES).
+    ...(count < MIN_AUTHOR_QUOTES && { robots: { index: false, follow: true } }),
     openGraph: { type: "profile", title, description, url },
     twitter: { title, description },
   };

@@ -3,16 +3,12 @@ const { ApolloServer } = require("apollo-server-express");
 const cors = require("cors");
 const path = require("path");
 
-const { SitemapStream, streamToPromise } = require("sitemap");
-const { Readable } = require("stream");
-
 const { typeDefs, resolvers } = require("./mongo/schemas");
-const { Author, Topic, Quote, Collection, People, AuthorCat, QuoteCat, Everywhere } = require("./mongo/models");
 const { createLoaders } = require("./mongo/schemas/loaders");
+const { registerSitemap } = require("./sitemap");
 
 const db = require("./config/connection");
 
-const BASE_URL = "https://www.1001nuggets.com";
 const PORT = process.env.PORT || 3001;
 const app = express();
 
@@ -45,51 +41,12 @@ async function middleWare() {
 
 middleWare();
 
+// /sitemap.xml and /sitemaps/*.xml (see sitemap.js). Registered for every
+// environment so the Next.js frontend can forward these URLs here.
+registerSitemap(app);
+
 if (process.env.NODE_ENV === "production") {
     app.use(express.static(path.join(__dirname, "../frontend/build")));
-
-    app.get("/sitemap.xml", async (req, res) => {
-        try {
-            const [authors, topics, quotes, collections, people, authorcats, quoteCats, places] = await Promise.all([
-                Author.find({}, "realID").lean(),
-                Topic.find({}, "realID").lean(),
-                Quote.find({}, "realID").lean(),
-                Collection.find({}, "realID").lean(),
-                People.find({}, "realID").lean(),
-                AuthorCat.find({}, "realID").lean(),
-                QuoteCat.find({}, "realID").lean(),
-                Everywhere.find({}, "realID").lean(),
-            ]);
-
-            const links = [
-                { url: "/",            changefreq: "weekly",  priority: 1.0 },
-                { url: "/topics",      changefreq: "weekly",  priority: 0.8 },
-                { url: "/collections", changefreq: "weekly",  priority: 0.8 },
-                { url: "/authors",     changefreq: "weekly",  priority: 0.8 },
-                { url: "/everyone",    changefreq: "weekly",  priority: 0.7 },
-                { url: "/everyquoteCat",  changefreq: "weekly",  priority: 0.7 },
-                { url: "/everywhere",  changefreq: "weekly",  priority: 0.7 },
-                { url: "/glossary",    changefreq: "monthly", priority: 0.6 },
-                ...authors.map(a =>     ({ url: `/author/${a.realID}`,     changefreq: "monthly", priority: 0.7 })),
-                ...topics.map(t =>      ({ url: `/topic/${t.realID}`,      changefreq: "weekly",  priority: 0.8 })),
-                ...quotes.map(q =>      ({ url: `/quote/${q.realID}`,      changefreq: "never",   priority: 0.5 })),
-                ...collections.map(c => ({ url: `/collection/${c.realID}`, changefreq: "monthly", priority: 0.6 })),
-                ...people.map(p =>      ({ url: `/person/${p.realID}`,     changefreq: "monthly", priority: 0.6 })),
-                ...quoteCats.map(t =>      ({ url: `/quoteCat/${t.realID}`,      changefreq: "monthly", priority: 0.6 })),
-                ...places.map(p =>      ({ url: `/place/${p.realID}`,      changefreq: "monthly", priority: 0.6 })),
-            ];
-
-            const stream = new SitemapStream({ hostname: BASE_URL });
-            const xml = await streamToPromise(Readable.from(links).pipe(stream));
-
-            res.header("Content-Type", "application/xml");
-            res.header("Cache-Control", "public, max-age=86400"); // cache 24h
-            res.send(xml.toString());
-        } catch (err) {
-            console.error("Sitemap error:", err);
-            res.status(500).end();
-        }
-    });
 
     app.get("*", (request, response) => {
         response.sendFile(path.join(__dirname, "../frontend/build/index.html"));
