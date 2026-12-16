@@ -6,7 +6,7 @@ import { getAuthorIndex } from "@/lib/data";
 import AlphaIndex from "@/components/AlphaIndex";
 
 export const metadata = {
-  title: "All Authors A–Z",
+  title: "1001 Nuggets - All Authors A–Z",
   description: "Browse quotes by author: philosophers, writers, scientists and leaders, sorted by last name, on 1001 Nuggets.",
   alternates: { canonical: "/authors" },
 };
