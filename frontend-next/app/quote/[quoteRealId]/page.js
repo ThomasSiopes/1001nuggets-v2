@@ -26,7 +26,7 @@ export async function generateMetadata({ params }) {
   const quote = await getQuote(quoteRealId);
   if (!quote) return { title: "Quote not found" };
 
-  const title = `1001 Nuggets - "${truncate(quote.quoteText, 60)}" – ${quote.author}`;
+  const title = `"${truncate(quote.quoteText, 60)}" – ${quote.author} | 1001 Nuggets`;
   const description = `"${truncate(quote.quoteText, 150)}" — ${quote.author}. Explore related quotes and topics on 1001 Nuggets.`;
   const url = `/quote/${quoteRealId}`;
 
