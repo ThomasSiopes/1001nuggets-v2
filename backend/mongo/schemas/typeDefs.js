@@ -51,6 +51,14 @@ const typeDefs = gql`
         censors: [String]!
     }
 
+    # Lightweight list entry for the A-Z index pages (no quotes loaded).
+    type IndexEntry {
+        name: String
+        realID: String
+        sortName: String
+        quoteCount: Int
+    }
+
     type QOTD {
         index: String
     }
@@ -162,6 +170,9 @@ const typeDefs = gql`
         glossaryType(typing: String): Glossary
 
         dailyQuote: [QOTD]
+
+        authorIndex: [IndexEntry]
+        topicIndex: [IndexEntry]
     }
 `;
 

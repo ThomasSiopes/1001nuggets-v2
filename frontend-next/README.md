@@ -5,7 +5,8 @@ at a time from `../frontend` (Create React App). The backend (`../backend`) is
 unchanged: this app reads from the same `/graphql` endpoint.
 
 **Migrated so far:** `/quote/:quoteRealId`, `/author/:authorRealId`, `/topic/:topicRealId`,
-the shared NavBar/Footer, and the 404 page.
+`/authors`, `/topics`, the shared NavBar/Footer, and the 404 page. The sitemap
+is served by the backend (`backend/sitemap.js`) and forwarded through Next.js.
 The homepage is a placeholder.
 
 ## Running it locally
@@ -38,6 +39,7 @@ author and topic links should be in the raw HTML.
 | `app/quote/[quoteRealId]/page.js` | The `/quote/:quoteRealId` route. A folder in `[brackets]` is a URL parameter. |
 | `app/author/[authorRealId]/page.js` | The `/author/:id` route, with `?page=N` paging. |
 | `app/topic/[topicRealId]/page.js` | The `/topic/:id` route, with `?page=N` paging. |
+| `app/authors/page.js`, `app/topics/page.js` | The A–Z index pages. |
 | `app/not-found.js` | The 404 page. |
 | `app/globals.css` | Copy of `frontend/src/style.css`. |
 | `components/` | Shared components. Files starting with `"use client"` run in the browser too; the rest run only on the server. |
@@ -47,6 +49,8 @@ author and topic links should be in the raw HTML.
 | `lib/paging.js` | Fixed-order shuffle, `?page=N` handling, "related topics" counting. |
 | `components/QuoteBrowser.js` | Quote card grid + pop-up carousel (client component). |
 | `components/PageLinks.js` | Page-number links. |
+| `components/AlphaIndex.js` | A–Z list with letter sidebar (index pages). |
+| `public/robots.txt` | Points crawlers at `/sitemap.xml`. |
 | `public/` | Static files served as-is (`/assets/images/...`, `ads.txt`). |
 
 ## Migrating the next page (recipe)
@@ -67,6 +71,15 @@ Use `app/quote/[quoteRealId]/page.js` as the template for single items, and
 7. Don't shuffle with `Math.random()` while rendering: the server and the browser
    would disagree. Use `seededShuffle(items, id)` from `lib/paging.js`.
 8. Lists of quotes: use `<QuoteBrowser quotes={...} />` and `<PageLinks />`.
+
+## What gets indexed
+
+- Authors with fewer than 2 quotes (`MIN_AUTHOR_QUOTES` in `lib/data.js`) and
+  topics with no quotes are hidden from the index pages, left out of the
+  sitemap, and marked `noindex` (links on them are still followed). Change the
+  number in both `lib/data.js` and `backend/sitemap.js` together.
+- `/sitemap.xml` is an index of `/sitemaps/pages.xml` and `/sitemaps/quotes-N.xml`
+  (45,000 URLs per file). It only lists routes that exist.
 
 ## Production
 

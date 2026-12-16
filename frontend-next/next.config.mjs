@@ -8,10 +8,15 @@ const nextConfig = {
   cacheComponents: true,
   partialPrefetching: true,
 
-  // The browser still needs /graphql for interactive features (the search box).
-  // This forwards those requests to Express, so nothing in the backend changes.
+  // Forward these URLs to Express: /graphql for the browser (search box) and
+  // the sitemap files.
   async rewrites() {
-    return [{ source: "/graphql", destination: `${API_ORIGIN}/graphql` }];
+    return [
+      { source: "/graphql", destination: `${API_ORIGIN}/graphql` },
+      // The sitemap is built by Express straight from MongoDB (backend/sitemap.js).
+      { source: "/sitemap.xml", destination: `${API_ORIGIN}/sitemap.xml` },
+      { source: "/sitemaps/:file", destination: `${API_ORIGIN}/sitemaps/:file` },
+    ];
   },
 };
 
