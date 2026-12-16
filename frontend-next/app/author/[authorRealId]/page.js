@@ -103,13 +103,13 @@ async function AuthorContent(props) {
             <aside className="col-12 col-md-4 col-xl-3 mb-3">
               <div className="card">
                 <div className="card-header text-center">
-                  <h1 className="h5 mb-0">{author.name} Quotes</h1>
+                  <h1 className="h5 mb-0">{author.name}</h1>
                   <small className="text-muted">{count} {count === 1 ? "quote" : "quotes"}</small>
                 </div>
                 {author.biography && <div className="card-body">{author.biography}</div>}
                 {topics.length > 0 && (
                   <div className="card-body border-top">
-                    <p className="mb-1"><strong>Topics</strong></p>
+                    <p className="mb-1 text-center"><strong>Topics</strong></p>
                     {topics.map((t, i) => (
                       <span key={t.realID}>
                         {i > 0 && ", "}
