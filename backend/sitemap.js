@@ -6,7 +6,7 @@
 //   none of which are routes on the site.
 // - Authors with a single quote are left out (the /authors index hides them too,
 //   and their pages are marked noindex).
-// - Topics with no quotes are left out.
+// - Topics with no quotes and collections with no topics are left out.
 // - Each file holds at most 45,000 URLs (Google's limit is 50,000), so quotes
 //   are split into quotes-1.xml, quotes-2.xml, ... as the collection grows.
 const { Author, Topic, Quote, Collection, AuthorCat, QuoteCat, Glossary } = require("./mongo/models");
@@ -40,7 +40,7 @@ async function buildFiles() {
         realIDs(Author, nonEmpty(MIN_AUTHOR_QUOTES)),
         realIDs(Topic, nonEmpty(1)),
         realIDs(Quote),
-        realIDs(Collection),
+        realIDs(Collection, { "topics.0": { $exists: true } }),
         realIDs(AuthorCat),
         realIDs(QuoteCat, nonEmpty(1)),
         Glossary.find({}, { typing: 1, _id: 0 }).lean().then((d) => d.map((g) => g.typing)),

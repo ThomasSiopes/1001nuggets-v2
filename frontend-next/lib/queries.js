@@ -58,3 +58,21 @@ export const QUERY_AUTHOR_INDEX = `
 export const QUERY_TOPIC_INDEX = `
   query { topicIndex { name realID sortName quoteCount } }
 `;
+
+export const QUERY_QOTD = `
+  query { dailyQuote { index } }
+`;
+
+export const QUERY_COLLECTION_ALL = `
+  query { collections { name realID sortedName topics } }
+`;
+
+export const QUERY_COLLECTION_REALID = `
+  query collectionR($collectionRealId: String!) {
+    collectionR(collectionRealId: $collectionRealId) {
+      name
+      realID
+      topicDetails { name realID }
+    }
+  }
+`;

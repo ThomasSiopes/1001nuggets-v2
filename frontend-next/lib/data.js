@@ -3,6 +3,7 @@ import { graphql } from "./graphql";
 import {
   QUERY_QUOTE_REALID, QUERY_AUTHOR_REALID, QUERY_TOPIC_REALID,
   QUERY_AUTHOR_INDEX, QUERY_TOPIC_INDEX,
+  QUERY_QOTD, QUERY_COLLECTION_ALL, QUERY_COLLECTION_REALID,
 } from "./queries";
 
 // Authors with fewer quotes than this are hidden from /authors, left out of the
@@ -64,4 +65,47 @@ export async function getTopicIndex() {
 
   const data = await graphql(QUERY_TOPIC_INDEX);
   return (data?.topicIndex ?? []).filter((t) => t.realID && t.quoteCount > 0);
+}
+
+// The quote of the day. The backend's seedQOTD script picks a new one; this
+// re-checks hourly so the homepage follows within the hour.
+export async function getQuoteOfTheDay() {
+  "use cache";
+  cacheLife("hours");
+  cacheTag("qotd");
+
+  const data = await graphql(QUERY_QOTD);
+  const realID = data?.dailyQuote?.[0]?.index;
+  return realID ? getQuote(realID) : null;
+}
+
+export async function getCollections() {
+  "use cache";
+  cacheLife("days");
+  cacheTag("collections");
+
+  const data = await graphql(QUERY_COLLECTION_ALL);
+  return (data?.collections ?? [])
+    .filter((c) => c.realID)
+    .sort((a, b) => (a.sortedName || a.name).localeCompare(b.sortedName || b.name));
+}
+
+export async function getCollection(collectionRealId) {
+  "use cache";
+  cacheLife("days");
+  cacheTag("collections", `collection:${collectionRealId}`);
+
+  if (!collectionRealId || collectionRealId === PLACEHOLDER_ID) return null;
+  const data = await graphql(QUERY_COLLECTION_REALID, { collectionRealId });
+  return data?.collectionR ?? null;
+}
+
+// Quote counts for every topic, keyed by realID (from the cached topic index).
+export async function getTopicCounts() {
+  "use cache";
+  cacheLife("days");
+  cacheTag("topics");
+
+  const data = await graphql(QUERY_TOPIC_INDEX);
+  return Object.fromEntries((data?.topicIndex ?? []).map((t) => [t.realID, t.quoteCount]));
 }
