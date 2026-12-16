@@ -5,9 +5,9 @@ at a time from `../frontend` (Create React App). The backend (`../backend`) is
 unchanged: this app reads from the same `/graphql` endpoint.
 
 **Migrated so far:** `/quote/:quoteRealId`, `/author/:authorRealId`, `/topic/:topicRealId`,
-`/authors`, `/topics`, the shared NavBar/Footer, and the 404 page. The sitemap
+`/authors`, `/topics`, `/` (homepage), `/collections`, `/collection/:collectionRealId`,
+the shared NavBar/Footer, and the 404 page. The sitemap
 is served by the backend (`backend/sitemap.js`) and forwarded through Next.js.
-The homepage is a placeholder.
 
 ## Running it locally
 
@@ -35,7 +35,8 @@ author and topic links should be in the raw HTML.
 | Path | What it is |
 |---|---|
 | `app/layout.js` | Wraps every page: `<head>` defaults, fonts, Bootstrap, NavBar, Footer, AdSense script. Replaces `public/index.html` + `App.js`. |
-| `app/page.js` | The `/` route. |
+| `app/page.js` | The homepage: search, quote of the day, popular lists. |
+| `app/collections/page.js`, `app/collection/[collectionRealId]/page.js` | Collections list and one collection's topics. |
 | `app/quote/[quoteRealId]/page.js` | The `/quote/:quoteRealId` route. A folder in `[brackets]` is a URL parameter. |
 | `app/author/[authorRealId]/page.js` | The `/author/:id` route, with `?page=N` paging. |
 | `app/topic/[topicRealId]/page.js` | The `/topic/:id` route, with `?page=N` paging. |
@@ -51,6 +52,7 @@ author and topic links should be in the raw HTML.
 | `components/PageLinks.js` | Page-number links. |
 | `components/AlphaIndex.js` | A–Z list with letter sidebar (index pages). |
 | `public/robots.txt` | Points crawlers at `/sitemap.xml`. |
+| `lib/home-lists.js` | The hand-picked authors, topics and proverbs on the homepage. Edit here. |
 | `public/` | Static files served as-is (`/assets/images/...`, `ads.txt`). |
 
 ## Migrating the next page (recipe)
@@ -78,8 +80,17 @@ Use `app/quote/[quoteRealId]/page.js` as the template for single items, and
   topics with no quotes are hidden from the index pages, left out of the
   sitemap, and marked `noindex` (links on them are still followed). Change the
   number in both `lib/data.js` and `backend/sitemap.js` together.
+- Collections with no topics are also noindex and left out of the sitemap.
 - `/sitemap.xml` is an index of `/sitemaps/pages.xml` and `/sitemaps/quotes-N.xml`
   (45,000 URLs per file). It only lists routes that exist.
+
+## Testing tips
+
+- To restart the production server, stop the process named `next-server`
+  (it renames itself, so stopping "next start" misses it). A stale server keeps
+  serving pages that point at CSS files a newer build has replaced.
+- `npm run build` doesn't need the backend running; pages that list things
+  fetch their data when visited.
 
 ## Production
 
