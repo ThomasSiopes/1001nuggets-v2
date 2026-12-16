@@ -4,7 +4,8 @@ The Next.js version of the 1001 Nuggets frontend. It is being migrated one page
 at a time from `../frontend` (Create React App). The backend (`../backend`) is
 unchanged: this app reads from the same `/graphql` endpoint.
 
-**Migrated so far:** `/quote/:quoteRealId`, the shared NavBar/Footer, and the 404 page.
+**Migrated so far:** `/quote/:quoteRealId`, `/author/:authorRealId`, `/topic/:topicRealId`,
+the shared NavBar/Footer, and the 404 page.
 The homepage is a placeholder.
 
 ## Running it locally
@@ -35,30 +36,37 @@ author and topic links should be in the raw HTML.
 | `app/layout.js` | Wraps every page: `<head>` defaults, fonts, Bootstrap, NavBar, Footer, AdSense script. Replaces `public/index.html` + `App.js`. |
 | `app/page.js` | The `/` route. |
 | `app/quote/[quoteRealId]/page.js` | The `/quote/:quoteRealId` route. A folder in `[brackets]` is a URL parameter. |
+| `app/author/[authorRealId]/page.js` | The `/author/:id` route, with `?page=N` paging. |
+| `app/topic/[topicRealId]/page.js` | The `/topic/:id` route, with `?page=N` paging. |
 | `app/not-found.js` | The 404 page. |
 | `app/globals.css` | Copy of `frontend/src/style.css`. |
 | `components/` | Shared components. Files starting with `"use client"` run in the browser too; the rest run only on the server. |
 | `lib/graphql.js` | Server-side `fetch` to the backend's `/graphql`. |
 | `lib/queries.js` | GraphQL query strings (copied from `frontend/src/utils/queries.js`). |
-| `lib/data.js` | Cached data functions the pages call (`getQuote`, …). |
+| `lib/data.js` | Cached data functions the pages call (`getQuote`, `getAuthor`, `getTopic`). |
+| `lib/paging.js` | Fixed-order shuffle, `?page=N` handling, "related topics" counting. |
+| `components/QuoteBrowser.js` | Quote card grid + pop-up carousel (client component). |
+| `components/PageLinks.js` | Page-number links. |
 | `public/` | Static files served as-is (`/assets/images/...`, `ads.txt`). |
 
 ## Migrating the next page (recipe)
 
-Use `app/quote/[quoteRealId]/page.js` as the template.
+Use `app/quote/[quoteRealId]/page.js` as the template for single items, and
+`app/topic/[topicRealId]/page.js` for lists of quotes (collections, catalogues).
 
-1. Create the folder matching the URL, e.g. `app/author/[authorRealId]/page.js`.
+1. Create the folder matching the URL, e.g. `app/collection/[collectionRealId]/page.js`.
 2. Copy the query from `frontend/src/utils/queries.js` into `lib/queries.js` as a plain string.
-3. Add a `getAuthor(id)` function to `lib/data.js` with `"use cache"`, like `getQuote`.
+3. Add a `getCollection(id)` function to `lib/data.js` with `"use cache"`, like `getQuote`.
 4. In the page: export `generateStaticParams` (placeholder), `generateMetadata`
    (replaces `<Helmet>`), and a default component that renders the content inside
    `<Suspense>`.
-5. Replace `useParams()` → `await params`, `useQuery()` → `await getAuthor()`,
+5. Replace `useParams()` → `await params`, `useQuery()` → `await getCollection()`,
    `<Navigate to="/404error">` → `notFound()`, `react-router` `Link to=` → `next/link` `Link href=`.
 6. Anything using `useState`, `useEffect`, `onClick` or `window` goes into a small
    separate component file with `"use client"` at the top (see `components/ShareButtons.js`).
-7. Don't shuffle with `Math.random()` while rendering (Topic.js and Author.js do
-   this today). Sort in a fixed order, or shuffle in a client component.
+7. Don't shuffle with `Math.random()` while rendering: the server and the browser
+   would disagree. Use `seededShuffle(items, id)` from `lib/paging.js`.
+8. Lists of quotes: use `<QuoteBrowser quotes={...} />` and `<PageLinks />`.
 
 ## Production
 
@@ -73,6 +81,8 @@ Browser requests to `/graphql` are forwarded there (see `next.config.mjs`).
 
 - This is Next.js 16 with Cache Components turned on. Its docs ship in
   `node_modules/next/dist/docs/` and are more current than most tutorials online.
-- Missing quotes show the 404 page with a `noindex` tag. The HTTP status is 200
+- Pages are real URLs (`?page=2`), each with its own title and canonical tag,
+  so Google can reach every quote. A page number that doesn't exist is a 404.
+- Missing quotes, authors and topics show the 404 page with a `noindex` tag. The HTTP status is 200
   because the page has already started streaming; Google honors `noindex`, so
   these pages stay out of search results.
