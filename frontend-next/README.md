@@ -41,6 +41,10 @@ author and topic links should be in the raw HTML.
 | `app/author/[authorRealId]/page.js` | The `/author/:id` route, with `?page=N` paging. |
 | `app/topic/[topicRealId]/page.js` | The `/topic/:id` route, with `?page=N` paging. |
 | `app/authors/page.js`, `app/topics/page.js` | The A–Z index pages. |
+| `app/search/[query]/page.js` | Search results, with `?page=N`. Always `noindex`. |
+| `app/author-catalogue/…`, `app/quote-catalogue/…` | Catalogue lists and single catalogues. |
+| `app/glossary/page.js`, `app/glossary/[typing]/page.js` | Glossary sections and their definitions. |
+| `app/publications/page.js`, `app/about/page.js` | Static pages, built once by `next build`. |
 | `app/not-found.js` | The 404 page. |
 | `app/globals.css` | Copy of `frontend/src/style.css`. |
 | `components/` | Shared components. Files starting with `"use client"` run in the browser too; the rest run only on the server. |
@@ -51,11 +55,14 @@ author and topic links should be in the raw HTML.
 | `components/QuoteBrowser.js` | Quote card grid + pop-up carousel (client component). |
 | `components/PageLinks.js` | Page-number links. |
 | `components/AlphaIndex.js` | A–Z list with letter sidebar (index pages). |
+| `components/NameList.js` | Simple list of links with counts (collections, catalogues). |
 | `public/robots.txt` | Points crawlers at `/sitemap.xml`. |
 | `lib/home-lists.js` | The hand-picked authors, topics and proverbs on the homepage. Edit here. |
 | `public/` | Static files served as-is (`/assets/images/...`, `ads.txt`). |
 
-## Migrating the next page (recipe)
+## Adding a new page (recipe)
+
+Every page from the old app has now been migrated.
 
 Use `app/quote/[quoteRealId]/page.js` as the template for single items, and
 `app/topic/[topicRealId]/page.js` for lists of quotes (collections, catalogues).
@@ -80,7 +87,12 @@ Use `app/quote/[quoteRealId]/page.js` as the template for single items, and
   topics with no quotes are hidden from the index pages, left out of the
   sitemap, and marked `noindex` (links on them are still followed). Change the
   number in both `lib/data.js` and `backend/sitemap.js` together.
-- Collections with no topics are also noindex and left out of the sitemap.
+- Collections with no topics, quote catalogues with no quotes, author
+  catalogues with no authors and empty glossary sections are also noindex and
+  left out of the sitemap.
+- Search result pages are always noindex: Google treats indexed internal
+  search pages as thin content. Search needs at least 4 characters
+  (`MIN_SEARCH_LENGTH` in `lib/data.js`).
 - `/sitemap.xml` is an index of `/sitemaps/pages.xml` and `/sitemaps/quotes-N.xml`
   (45,000 URLs per file). It only lists routes that exist.
 

@@ -41,9 +41,9 @@ async function buildFiles() {
         realIDs(Topic, nonEmpty(1)),
         realIDs(Quote),
         realIDs(Collection, { "topics.0": { $exists: true } }),
-        realIDs(AuthorCat),
+        realIDs(AuthorCat, { "authors.0": { $exists: true } }),
         realIDs(QuoteCat, nonEmpty(1)),
-        Glossary.find({}, { typing: 1, _id: 0 }).lean().then((d) => d.map((g) => g.typing)),
+        Glossary.find({ "content.0": { $exists: true } }, { typing: 1, _id: 0 }).lean().then((d) => d.map((g) => g.typing)),
     ]);
 
     const pages = [

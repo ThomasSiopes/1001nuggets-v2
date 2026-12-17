@@ -76,3 +76,50 @@ export const QUERY_COLLECTION_REALID = `
     }
   }
 `;
+
+export const QUERY_QUOTE_RESULT = `
+  query getQuoteResult($input: String!) {
+    quoteResult(input: $input) { ${QUOTE_FIELDS} }
+  }
+`;
+
+export const QUERY_AUTHORCAT_ALL = `
+  query { authorCats { name realID sortedName authors } }
+`;
+
+export const QUERY_AUTHORCAT_REALID = `
+  query getAuthorCatByRealId($authorCatRealId: String!) {
+    authorCatR(authorCatRealId: $authorCatRealId) {
+      name
+      realID
+      authorDetails { name realID }
+    }
+  }
+`;
+
+export const QUERY_QUOTECAT_INDEX = `
+  query { quoteCatIndex { name realID sortName quoteCount } }
+`;
+
+export const QUERY_QUOTECAT_REALID = `
+  query quoteCatR($quoteCatRealId: String!) {
+    quoteCatR(quoteCatRealId: $quoteCatRealId) {
+      name
+      realID
+      quotes { ${QUOTE_FIELDS} }
+    }
+  }
+`;
+
+export const QUERY_GLOSSARY_ALL = `
+  query { glossaryAll { typing sortedName } }
+`;
+
+export const QUERY_GLOSSARY_TYPING = `
+  query getGlossaryByType($typing: String!) {
+    glossaryType(typing: $typing) {
+      typing
+      content { index definition sortedName realID }
+    }
+  }
+`;
