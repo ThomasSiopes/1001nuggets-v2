@@ -6,7 +6,7 @@ import { getTopicIndex } from "@/lib/data";
 import AlphaIndex from "@/components/AlphaIndex";
 
 export const metadata = {
-  title: "All Topics A–Z",
+  title: "Topics",
   description: "Browse quotes by topic, A to Z, on 1001 Nuggets.",
   alternates: { canonical: "/topics" },
 };

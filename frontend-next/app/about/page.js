@@ -9,7 +9,7 @@ export const metadata = {
 
 export default function AboutPage() {
   return (
-    <main className="container pt-3 mainBody">
+    <main className="container py-3 mainBody">
       <div className="card">
         <div className="card-body">
           <h1 id="about-us">About Us</h1>

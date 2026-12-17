@@ -44,7 +44,7 @@ export async function generateMetadata(props) {
 
   const { topic, page, totalPages, pageItems, path, count } = data;
   const pageSuffix = page > 1 ? ` (page ${page} of ${totalPages})` : "";
-  const title = `${topic.name} Quotes${pageSuffix}`;
+  const title = `${topic.name}`;
   const sample = pageItems[0] ? ` "${truncate(pageItems[0].quoteText, 90)}" – ${pageItems[0].author}` : "";
   const description = `${count} quotes about ${topic.name.toLowerCase()} from authors, philosophers and leaders.${sample}`;
   const url = page > 1 ? `${path}?page=${page}` : path;

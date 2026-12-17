@@ -1,16 +1,8 @@
 "use client";
 // The grid of quote cards plus the pop-up carousel, used by author and topic pages.
-// Port of frontend/src/components/QuoteCard + the column layout in Author.js/Topic.js.
-//
-// Changes from the old version:
-// - Each quote appears once in the HTML. The old 3-column layout rendered some
-//   quotes twice and hid one copy with CSS; CSS columns now do the layout.
-// - Each card's text is a real link to /quote/<id>, so Google can find every
-//   quote page. A normal click still opens the pop-up as before;
-//   ctrl/cmd-click opens the quote page in a new tab.
-// - One shared pop-up for the whole page instead of one per card.
+
 import { useState } from "react";
-import { Modal, Carousel, Container } from "react-bootstrap";
+import { Modal, Carousel, Container, Button } from "react-bootstrap";
 import { FaXTwitter } from "react-icons/fa6";
 import { FiShare } from "react-icons/fi";
 import { MdKeyboardArrowLeft, MdKeyboardArrowRight } from "react-icons/md";
@@ -134,7 +126,7 @@ function Slide({ quote, fontSize }) {
           <button type="button" className="mx-2 btn p-0 border-0 bg-transparent" onClick={nativeShare} aria-label="Share">
             <FiShare className="text-white cool-share-button" />
           </button>
-          <a className="mx-2 link-weak small" href={`/quote/${quote.realID}`}>Open quote page</a>
+          {/* <Button className="mx-2" variant="outline-secondary" href={`/quote/${quote.realID}`}>Open</Button> */}
         </Container>
       </Container>
 
