@@ -17,7 +17,7 @@ const CACHE_MS = 60 * 60 * 1000; // rebuild at most once an hour
 
 const STATIC_PATHS = [
     "/", "/topics", "/authors", "/collections", "/author-catalogue",
-    "/quote-catalogue", "/glossary", "/publications", "/about",
+    "/quote-catalogue", "/glossary", "/publications", "/about", "/privacy",
 ];
 
 const MIN_AUTHOR_QUOTES = 2;

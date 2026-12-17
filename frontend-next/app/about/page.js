@@ -1,8 +1,9 @@
 // Route: /about   (port of frontend/src/pages/AboutUs.js)
 // Fully static: built once at `next build`.
+import Link from "next/link";
 export const metadata = {
   title: "About Us",
-  description: "1001 Nuggets is a quotation site with over 20,000 hand-picked quotes, organised by author, topic and collection. Learn about us, how to contact us, and our privacy policy.",
+  description: "1001 Nuggets is a quotation site with over 20,000 hand-picked quotes, organised by author, topic and collection. Learn about us and how to contact us.",
   alternates: { canonical: "/about" },
 };
 
@@ -27,14 +28,12 @@ export default function AboutPage() {
           </p>
           <hr />
           <h2 id="privacy-policy" className="h1">Privacy Policy</h2>
-          {/* TODO (owner): this text predates AdSense. AdSense requires a privacy policy that
-              discloses third-party (Google) cookies and ad personalisation. Update before applying. */}
           <p>
-            1001 Nuggets is owned and operated by Graffitian Publishing LLC. We at Graffitian Publishing respect your
-            privacy; for that reason, we do not collect <i>any</i> information from you, and do not require an account
-            or any personal data to access any of our resources.
+            1001 Nuggets is owned and operated by Graffitian Publishing LLC. We respect your privacy: you don&apos;t
+            need an account to use the site, and we never ask for any personal details. We show ads from Google,
+            which uses cookies. Read our <Link className="link-theme" href="/privacy">full Privacy Policy</Link> for
+            details and for how to turn off personalized ads.
           </p>
-          <p>Our pages use data-caching techniques to improve performance and user experience.</p>
         </div>
       </div>
     </main>
