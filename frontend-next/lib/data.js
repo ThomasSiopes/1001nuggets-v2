@@ -114,6 +114,9 @@ export async function getTopicCounts() {
 
 // Search results for a term. Cached per term for an hour.
 export const MIN_SEARCH_LENGTH = 4;
+// The backend returns at most this many matches (MAX_SEARCH_RESULTS in
+// backend/mongo/schemas/resolvers.js).
+export const SEARCH_RESULT_LIMIT = 300;
 
 export async function searchQuotes(term) {
   "use cache";

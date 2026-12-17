@@ -7,9 +7,9 @@
     "node": "22.14.0"
   },
   "scripts": {
-    "start": "node backend/server.js",
-    "dev": "concurrently \"cd backend && npm run watch\" \"cd frontend-next && npm start\"",
-    "install": "cd backend && npm i && cd ../frontend-next && npm i",
+    "start": "node --max-old-space-size=${API_HEAP_MB:-160} start.js",
+    "dev": "concurrently \"cd backend && npm run watch\" \"cd frontend-next && npm run dev\"",
+    "install": "cd backend && npm ci && cd ../frontend-next && npm ci",
     "seed": "npm run rt && cd backend && npm run seed",
     "seedQOTD": "cd backend && npm run seedQOTD",
     "seedGlossary": "cd backend && npm run seedGlossary",
