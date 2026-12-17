@@ -36,7 +36,7 @@ export default function RootLayout({ children }) {
     <html lang="en" className={`${poppins.variable} ${frankRuhl.variable}`}>
       <body className="bg-nugget">
         <NavBar />
-        {children}
+        <div className="site-content">{children}</div>
         <Footer />
         <Script
           async

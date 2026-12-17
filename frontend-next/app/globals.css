@@ -466,3 +466,19 @@ html {
 @media (max-width: 576px) {
   .bg-main { background-repeat: no-repeat; padding-bottom: 2rem; }
 }
+
+/* Sticky footer: the body is a column at least one screen tall and the page
+   content grows to fill spare space, so short pages keep the footer at the
+   bottom of the window instead of leaving a gap below it. */
+body.bg-nugget {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    min-height: 100dvh;
+}
+.site-content {
+    flex: 1 0 auto;
+}
+#footer {
+    flex-shrink: 0;
+}
