@@ -8,7 +8,7 @@
 import Link from "next/link";
 
 const UPDATED = "December 17, 2026";
-const CONTACT = "peters@graffitian.com";
+const CONTACT = "peterj@graffitian.com";
 
 export const metadata = {
   title: "Privacy Policy",
@@ -20,7 +20,7 @@ const ext = { className: "link-theme", target: "_blank", rel: "noopener" };
 
 export default function PrivacyPage() {
   return (
-    <main className="container pt-3 mainBody">
+    <main className="container py-3 mainBody">
       <div className="card">
         <nav className="card-header" aria-label="Breadcrumb">
           <Link className="link-theme" href="/">Home</Link> {">"} Privacy Policy
