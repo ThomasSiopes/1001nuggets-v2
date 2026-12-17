@@ -4,7 +4,7 @@
   "description": "1001 nuggets compatible with react 18 and all latest packages of july 2023",
   "main": "backend/server.js",
   "engines": {
-    "node": "18.16.1"
+    "node": "22.14.0"
   },
   "scripts": {
     "start": "node backend/server.js",
