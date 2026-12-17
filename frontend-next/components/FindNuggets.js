@@ -10,7 +10,7 @@ export default function FindNuggets() {
   const [open, setOpen] = useState(false);
 
   return (
-    <div className="d-sm-none">
+    <div className="d-sm-none pb-small-home">
       <div className="row align-items-center text-center my-4 mx-1">
         <div className="col break-line" />
         <div className="col-1 p-0">OR</div>

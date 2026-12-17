@@ -449,7 +449,7 @@ html {
 /* .quote-card { cursor: pointer; } */
 
 /* Homepage hero (one version for all screen sizes; was #homeBody / #homeBodyLarge). */
-.home-hero h1 { font-size: 255%; font-family: Georgia, serif; }
+.home-hero h1 { font-size: 255%; font-family: Georgia Serif; }
 @media (max-width: 576px) {
   .home-hero { padding-top: 40%; text-shadow: 0 3px #222; }
   .home-hero #homeSubtext { font-size: 85%; }
@@ -478,4 +478,8 @@ body.bg-nugget {
 }
 #footer {
     flex-shrink: 0;
+}
+
+.pb-small-home {
+    padding-bottom: 12rem!important;
 }

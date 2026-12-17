@@ -58,7 +58,7 @@ export default function Home() {
         <FindNuggets />
       </div>
 
-      <div className="container">
+      <div className="container d-none d-sm-block">
         <div className="row mb-3 mt-5 mt-sm-0">
           <div className="d-none d-sm-block col-sm-4 col-lg-3">
             <SectionLinks />
