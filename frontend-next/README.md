@@ -106,11 +106,15 @@ Use `app/quote/[quoteRealId]/page.js` as the template for single items, and
 
 ## Production
 
+See [`../DEPLOY.md`](../DEPLOY.md). In short: Heroku runs `start.js` at the
+repo root, which starts the Express API on port 3001 and `next start` on
+`$PORT`. To try the same thing locally:
+
 ```bash
-npm run build && npm start
+npm run build && cd .. && PORT=3000 node start.js
 ```
 
-Set `API_ORIGIN` to where Express is listening (default `http://127.0.0.1:3001`).
+`API_ORIGIN` (default `http://127.0.0.1:3001`) is where Next.js finds Express.
 Browser requests to `/graphql` are forwarded there (see `next.config.mjs`).
 
 ## Notes

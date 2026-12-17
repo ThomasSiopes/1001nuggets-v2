@@ -1,5 +1,9 @@
 const { Author, Topic, Quote, Collection, QOTD, AuthorCat, People, QuoteCat, Everywhere, Glossary } = require("../models");
 
+// Most quotes a search returns. Keep in step with SEARCH_RESULT_LIMIT in
+// frontend-next/lib/data.js.
+const MAX_SEARCH_RESULTS = 300;
+
 // For the A-Z index pages: name, id and quote count only. Counting the array
 // in MongoDB avoids loading every quote of every author/topic (.populate).
 const indexPipeline = (sortField) => [
@@ -85,11 +89,13 @@ const resolvers = {
         },
         quoteResult: async (parent, { input }) => {
             const sanitized = input.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-            return Quote.find({quoteText: {$regex: sanitized, $options: 'i'}})
+            // Capped: a common word can match thousands of quotes, and loading
+            // them all at once can run the server out of memory.
+            return Quote.find({quoteText: {$regex: sanitized, $options: 'i'}}).limit(MAX_SEARCH_RESULTS);
         },
         quoteResultP: async (parent, { input, limit }) => {
             const sanitized = input.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-            return Quote.find({quoteText: {$regex: sanitized, $options: 'i'}}).limit(limit);
+            return Quote.find({quoteText: {$regex: sanitized, $options: 'i'}}).limit(Math.min(limit || MAX_SEARCH_RESULTS, MAX_SEARCH_RESULTS));
         },
 
         // author catalogue

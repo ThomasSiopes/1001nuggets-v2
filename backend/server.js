@@ -1,7 +1,6 @@
 const express = require("express");
 const { ApolloServer } = require("apollo-server-express");
 const cors = require("cors");
-const path = require("path");
 
 const { typeDefs, resolvers } = require("./mongo/schemas");
 const { createLoaders } = require("./mongo/schemas/loaders");
@@ -9,7 +8,8 @@ const { registerSitemap } = require("./sitemap");
 
 const db = require("./config/connection");
 
-const PORT = process.env.PORT || 3001;
+// API_PORT when run by ../start.js (where PORT is the public site's port).
+const PORT = process.env.API_PORT || process.env.PORT || 3001;
 const app = express();
 
 const server = new ApolloServer({
@@ -45,13 +45,8 @@ middleWare();
 // environment so the Next.js frontend can forward these URLs here.
 registerSitemap(app);
 
-if (process.env.NODE_ENV === "production") {
-    app.use(express.static(path.join(__dirname, "../frontend/build")));
-
-    app.get("*", (request, response) => {
-        response.sendFile(path.join(__dirname, "../frontend/build/index.html"));
-    });
-}
+// Pages are served by Next.js (frontend-next), which runs alongside this
+// server and forwards /graphql and the sitemap URLs here (see start.js).
 
 db.once("open", () => {
     app.listen(PORT, ()=> {

@@ -6,7 +6,7 @@
 import { Suspense } from "react";
 import Link from "next/link";
 
-import { searchQuotes, MIN_SEARCH_LENGTH, PLACEHOLDER_ID } from "@/lib/data";
+import { searchQuotes, MIN_SEARCH_LENGTH, SEARCH_RESULT_LIMIT, PLACEHOLDER_ID } from "@/lib/data";
 import { paginate, parsePage, decodeParam } from "@/lib/paging";
 import QuoteBrowser from "@/components/QuoteBrowser";
 import PageLinks from "@/components/PageLinks";
@@ -71,9 +71,15 @@ async function Results({ params, searchParams }) {
     <>
       <h1 className="h5">Search results for &ldquo;{term}&rdquo;</h1>
       <p className="text-muted">
-        {results.length} {results.length === 1 ? "quote" : "quotes"}
+        {results.length >= SEARCH_RESULT_LIMIT ? `First ${SEARCH_RESULT_LIMIT} matching quotes` : `${results.length} ${results.length === 1 ? "quote" : "quotes"}`}
         {totalPages > 1 && ` · page ${page} of ${totalPages}`}
       </p>
+      {results.length >= SEARCH_RESULT_LIMIT && (
+        <p className="small">
+          That&apos;s a very common word. Try a longer phrase, or browse by{" "}
+          <Link className="link-theme" href="/topics">topic</Link>.
+        </p>
+      )}
       <hr />
       <PageLinks basePath={basePath} page={page} totalPages={totalPages} className="mb-4" />
       <QuoteBrowser quotes={pageItems} />
