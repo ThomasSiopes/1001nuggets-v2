@@ -5,8 +5,10 @@
 // - One page for all screen sizes. The old one put a phone version and a
 //   desktop version in the HTML and hid one with CSS, and listed the 256
 //   "popular authors" three times (phone/tablet/desktop layouts).
-// - The quote of the day, popular lists and authors now also show on phones,
-//   below the "Find Nuggets" button. Before, phones saw only the search box.
+// - Phones see only the title, search box and "Find Nuggets" button, as
+//   before. The quote of the day and the lists below are hidden on phones
+//   with CSS (d-none d-sm-block) but stay in the HTML, so Google, which
+//   indexes the phone version, still sees the text and follows the links.
 // - Links use lowercase paths (/author/..., /topic/...). The old widget linked
 //   to /Author/... and /Topic/..., which Google treats as separate URLs.
 import { Suspense } from "react";
@@ -58,8 +60,9 @@ export default function Home() {
         <FindNuggets />
       </div>
 
-      <div className="container">
-        <div className="row mb-3 mt-5 mt-sm-0">
+      {/* Hidden on phones (below 576px wide); see the note at the top. */}
+      <div className="container d-none d-sm-block">
+        <div className="row mb-3">
           <div className="d-none d-sm-block col-sm-4 col-lg-3">
             <SectionLinks />
           </div>
