@@ -25,7 +25,7 @@ a {
     opacity: 0;
 }
 
-#banner, .formInput, img, #myInput, .navbar, #footer, .width100 {
+#banner, .formInput, #myInput, .navbar, #footer, .width100 {
     width: 100%!important;
 }
 
