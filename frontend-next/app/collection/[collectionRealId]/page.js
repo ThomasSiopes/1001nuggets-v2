@@ -48,7 +48,7 @@ export async function generateMetadata({ params }) {
 
 export default function CollectionPage({ params }) {
   return (
-    <Suspense fallback={<main className="container pt-3 mainBody" aria-busy="true"><div className="card" style={{ minHeight: "20rem" }} /></main>}>
+    <Suspense fallback={<main className="container py-3 mainBody" aria-busy="true"><div className="card" style={{ minHeight: "20rem" }} /></main>}>
       <CollectionContent params={params} />
     </Suspense>
   );
@@ -62,7 +62,7 @@ async function CollectionContent({ params }) {
   const path = `/collection/${collection.realID}`;
 
   return (
-    <main className="container pt-3 mainBody">
+    <main className="container py-3 mainBody">
       <JsonLd
         data={{
           "@context": "https://schema.org",

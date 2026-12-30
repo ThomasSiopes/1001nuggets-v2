@@ -78,7 +78,7 @@ async function AuthorContent(props) {
   const topics = topTopics(author.quotes ?? [], { limit: 10 });
 
   return (
-    <main className="container pt-3 mainBody">
+    <main className="container py-3 mainBody">
       <JsonLd
         data={{
           "@context": "https://schema.org",
@@ -148,7 +148,7 @@ async function AuthorContent(props) {
 
 function ListSkeleton() {
   return (
-    <main className="container pt-3 mainBody" aria-busy="true">
+    <main className="container py-3 mainBody" aria-busy="true">
       <div className="card bg-transparent border-0">
         <div className="card-header bg-light rounded">&nbsp;</div>
         <div className="card-body"><div className="card mb-3" style={{ minHeight: "24rem" }} /></div>

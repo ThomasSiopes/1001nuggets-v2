@@ -22,6 +22,7 @@ const typeDefs = gql`
         name: String
         sortedName: String
         realID: String
+        description: String
         quotes: [Quote]!
         quoteCount: Int
     }
