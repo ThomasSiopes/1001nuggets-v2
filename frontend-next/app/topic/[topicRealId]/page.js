@@ -73,7 +73,7 @@ async function TopicContent(props) {
   if (!data) notFound();
 
   const { topic, page, totalPages, pageItems, path, count } = data;
-  const related = topTopics(topic.quotes ?? [], { exclude: topic.realID, includeRelated: true });
+  const related = topTopics(topic.quotes ?? [], { exclude: topic.realID, includeRelated: true, includeUnrelated: true });
 
   return (
     <main className="container py-3 mainBody">
