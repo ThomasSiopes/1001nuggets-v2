@@ -45,7 +45,7 @@ export async function generateMetadata({ params }) {
 
 export default function Page({ params }) {
   return (
-    <Suspense fallback={<main className="container pt-3 mainBody" aria-busy="true"><div className="card" style={{ minHeight: "20rem" }} /></main>}>
+    <Suspense fallback={<main className="container py-3 mainBody" aria-busy="true"><div className="card" style={{ minHeight: "20rem" }} /></main>}>
       <Content params={params} />
     </Suspense>
   );
@@ -59,7 +59,7 @@ async function Content({ params }) {
   const prefix = glossaryPrefix(section.typing);
 
   return (
-    <main className="container pt-3 mainBody">
+    <main className="container py-3 mainBody">
       <div className="card">
         <nav className="card-header" aria-label="Breadcrumb">
           <Link className="link-theme" href="/">Home</Link> {">"}{" "}

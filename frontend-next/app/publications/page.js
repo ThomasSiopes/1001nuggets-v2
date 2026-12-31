@@ -3,17 +3,15 @@
 import Image from "next/image";
 import Link from "next/link";
 
-const AMAZON_URL = "https://www.amazon.com/dp/B0H4GKDCGB";
-
 const BOOKS = [
-  { title: "1001 Nuggets: Book 1", image: "book1" },
-  { title: "1001 Nuggets: Book 2", image: "book2" },
-  { title: "1001 Nuggets: Book 3", image: "book3" },
-  { title: "1001 Nuggets: Book 4", image: "book4" },
-  { title: "1001 Nuggets: Book 5", image: "book5" },
-  { title: "1001 Nuggets: Book 6", image: "book6" },
-  { title: "1001 Nuggets: Lite", image: "bookLite" },
-  { title: "1001 Nuggets: Scrapbook", image: "bookSB" },
+  { title: "1001 Nuggets: Book 1", image: "book1", link: "https://a.co/d/00fAPs08", description: "An installation into the 1001 Nuggets series." },
+  { title: "1001 Nuggets: Book 2", image: "book2", link: "https://a.co/d/03uvShpM", description: "An installation into the 1001 Nuggets series." },
+  { title: "1001 Nuggets: Book 3", image: "book3", link: "https://a.co/d/00FMG9jw", description: "An installation into the 1001 Nuggets series." },
+  { title: "1001 Nuggets: Book 4", image: "book4", link: "https://a.co/d/00ia3NKI", description: "An installation into the 1001 Nuggets series." },
+  { title: "1001 Nuggets: Book 5", image: "book5", link: "https://a.co/d/02DbT8IG", description: "An installation into the 1001 Nuggets series." },
+  { title: "1001 Nuggets: Book 6", image: "book6", link: "https://a.co/d/0fUwyAOI", description: "An installation into the 1001 Nuggets series." },
+  { title: "Nuggets Lite", image: "bookLite", link: "https://a.co/d/09Y2ydgq", description: "An installation into the 1001 Nuggets series." },
+  { title: "The Nuggets Scrapbook", image: "bookSB", link: "https://a.co/d/06j7r5GK", description: "An installation into the 1001 Nuggets series." },
 ];
 
 export const metadata = {
@@ -24,7 +22,7 @@ export const metadata = {
 
 export default function PublicationsPage() {
   return (
-    <main className="container pt-3 mainBody">
+    <main className="container py-3 mainBody">
       <div className="card">
         <nav className="card-header" aria-label="Breadcrumb">
           <Link className="link-theme" href="/">Home</Link> {">"} Publications
@@ -43,7 +41,7 @@ export default function PublicationsPage() {
                     className="mx-auto mb-3"
                     style={{ width: "auto", height: "auto", maxWidth: "100%", maxHeight: "20rem" }}
                   />
-                  <a href={AMAZON_URL} className="btn btn-theme" target="_blank" rel="noopener">{b.title}</a>
+                  <a href={b.link} className="btn btn-theme" target="_blank" rel="noopener">{b.title}</a>
                 </div>
               </div>
             ))}

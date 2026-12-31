@@ -13,6 +13,10 @@ const topic = new Schema({
         type: String,
         required: true
     },
+    description: {
+        type: String,
+        required: false,
+    },
     quotes: [
         {
             type: Schema.Types.ObjectId,

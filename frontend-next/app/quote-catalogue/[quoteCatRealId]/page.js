@@ -58,7 +58,7 @@ export async function generateMetadata(props) {
 
 export default function Page(props) {
   return (
-    <Suspense fallback={<main className="container pt-3 mainBody" aria-busy="true"><div className="card" style={{ minHeight: "24rem" }} /></main>}>
+    <Suspense fallback={<main className="container py-3 mainBody" aria-busy="true"><div className="card" style={{ minHeight: "24rem" }} /></main>}>
       <Content {...props} />
     </Suspense>
   );
@@ -72,7 +72,7 @@ async function Content(props) {
   const related = topTopics(cat.quotes ?? [], { limit: 12 });
 
   return (
-    <main className="container pt-3 mainBody">
+    <main className="container py-3 mainBody">
       <JsonLd
         data={{
           "@context": "https://schema.org",

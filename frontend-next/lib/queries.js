@@ -45,6 +45,7 @@ export const QUERY_TOPIC_REALID = `
     topicR(topicRealId: $topicRealId) {
       name
       realID
+      description
       quotes { ${QUOTE_FIELDS} }
     }
   }

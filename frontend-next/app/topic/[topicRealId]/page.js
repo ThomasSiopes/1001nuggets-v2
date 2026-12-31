@@ -76,7 +76,7 @@ async function TopicContent(props) {
   const related = topTopics(topic.quotes ?? [], { exclude: topic.realID, includeRelated: true });
 
   return (
-    <main className="container pt-3 mainBody">
+    <main className="container py-3 mainBody">
       <JsonLd
         data={{
           "@context": "https://schema.org",
@@ -111,6 +111,9 @@ async function TopicContent(props) {
               {count} {count === 1 ? "quote" : "quotes"}
               {totalPages > 1 && ` · page ${page} of ${totalPages}`}
             </p>
+            {topic.description && (
+              <p className="mb-0 mt-2 text-muted">Quotes about {topic.description}</p>
+            )}
             {related.length > 0 && (
               <p className="mb-0 mt-2">
                 <span className="me-1">Related topics:</span>
@@ -135,7 +138,7 @@ async function TopicContent(props) {
 
 function ListSkeleton() {
   return (
-    <main className="container pt-3 mainBody" aria-busy="true">
+    <main className="container py-3 mainBody" aria-busy="true">
       <div className="card bg-transparent border-0">
         <div className="card-header bg-light rounded">&nbsp;</div>
         <div className="card-body"><div className="card mb-3" style={{ minHeight: "24rem" }} /></div>
