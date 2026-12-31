@@ -74,6 +74,7 @@ async function TopicContent(props) {
 
   const { topic, page, totalPages, pageItems, path, count } = data;
   const related = topTopics(topic.quotes ?? [], { exclude: topic.realID, includeRelated: true });
+  const unrelated = topTopics(topic.quotes ?? [], { exclude: topic.realID, includeUnrelated: true });
 
   return (
     <main className="container py-3 mainBody">
@@ -106,9 +107,9 @@ async function TopicContent(props) {
 
         <div className="card-body">
           <header className="card mb-3 p-3 text-center">
-            <h1 className="h3 mb-1">{topic.name} Quotes</h1>
+            <h1 className="h3 mb-1">{topic.name}</h1>
             <p className="mb-0 text-muted">
-              {count} {count === 1 ? "quote" : "quotes"}
+              {/* {count} {count === 1 ? "quote" : "quotes"} */}
               {totalPages > 1 && ` · page ${page} of ${totalPages}`}
             </p>
             {topic.description && (
@@ -116,13 +117,23 @@ async function TopicContent(props) {
             )}
             {related.length > 0 && (
               <p className="mb-0 mt-2">
-                <span className="me-1">Related topics:</span>
+                <span className="me-1">See also:</span>
                 {related.map((t, i) => (
                   <span key={t.realID}>
                     {i > 0 && ", "}
                     <TopicButton type="link" name={t.name} realID={t.realID} theme="related" />
                   </span>
                 ))}
+                {unrelated.length > 0 && 
+                  <span>{"; "}
+                    {unrelated.map((t, i) => (
+                      <span key={t.realID}>
+                        {i > 0 && ", "}
+                        <TopicButton type="link" name={t.name} realID={t.realID} theme="unrelated" />
+                      </span>
+                    ))}
+                  </span>
+                }
               </p>
             )}
           </header>

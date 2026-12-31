@@ -39,10 +39,12 @@ export function paginate(items, page) {
 
 // The most common topics across a list of quotes, as [{ name, realID, count }].
 // Used for the "related topics" boxes, which add unique links to each page.
-export function topTopics(quotes, { exclude, limit = 12, includeRelated = false } = {}) {
+export function topTopics(quotes, { exclude, limit = 12, includeRelated = false, includeUnrelated = false } = {}) {
   const counts = new Map();
   for (const q of quotes) {
-    const lists = includeRelated ? [q.topicDetails, q.relatedTopicDetails] : [q.topicDetails];
+    const lists = [q.topicDetails];
+    if (includeRelated) lists.push(q.relatedTopicDetails);
+    if (includeUnrelated) lists.push(q.unrelatedTopicDetails);
     for (const t of lists.flat()) {
       if (!t?.realID || t.realID === exclude) continue;
       const entry = counts.get(t.realID) || { ...t, count: 0 };
